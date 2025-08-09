@@ -13,7 +13,7 @@ public class Main {
         Person person = new Person(1, "Vika", "Gorbulin", LocalDate.of( 1993 , 5 , 16 ) );
         System.out.println(person.getAge());
         Arrays.asList(person);
-        new CitizensImpl(Arrays.asList(person));
+        CitizensImpl citizens = new CitizensImpl(Arrays.asList(person));
 
         Person[] people = new Person[] {
                 new Person(1, "Homer", "Simpson", LocalDate.of(1956, 5, 12)),
@@ -37,10 +37,39 @@ public class Main {
                 new Person(19, "Üter", "Zörker", LocalDate.of(1981, 12, 10)),
                 new Person(20, "Janey", "Powell", LocalDate.of(1981, 2, 27))
         };
+//        System.out.println(citizens);
+        for(Person p:people){
+            citizens.addPerson(p);
+        }
+//       displayCitizens(citizens);
 
-
-
+//        citizens.remove(1);
+//        System.out.println(citizens.getAllPersonsSortedById());
+        System.out.println(citizens.find(35,42));
+        System.out.println(citizens.find("Gor"));
 
         return;
+    }
+    static void displayCitizens(CitizensImpl citizens){
+
+        Iterable<Person> listId = citizens.getAllPersonsSortedById();
+        Iterable<Person> listAge = citizens.getAllPersonsSortedByAge();
+        Iterable<Person> listLastName = citizens.getAllPersonsSortedByLastName();
+        System.out.println("By Id:");
+        for(Person p:listId){
+            System.out.println(p.getId());
+        }
+        System.out.println();
+        System.out.println("By Age:");
+        for(Person p:listAge){
+            System.out.println(p.getAge());
+        }
+        System.out.println();
+        System.out.println("By LastName:");
+        for(Person p:listLastName){
+            System.out.println(p.getLastName());
+        }
+        System.out.println();
+
     }
 }

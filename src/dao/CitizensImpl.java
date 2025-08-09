@@ -45,11 +45,14 @@ public class CitizensImpl implements Citizens {
 //        idList= new ArrayList<Person>(citizens);
 //        lastNameList= new ArrayList<Person>(citizens);
 //        ageList= new ArrayList<Person>(citizens);
+//        Collections.sort(idList);
+//        Collections.sort(lastNameList,lastNameComparator);
+//        Collections.sort(ageList,ageComparator);
         this();
+        for (Person p:citizens){
+            addPerson(p);
+        }
 
-        Collections.sort(idList);
-        Collections.sort(lastNameList,lastNameComparator);
-        Collections.sort(ageList,ageComparator);
 
     }
 
@@ -99,17 +102,25 @@ public class CitizensImpl implements Citizens {
 //        }
         //return res;
 
-        Person mask1 = new Person(-1, null, null, LocalDate.now().minusYears(maxAge) );
+        Person mask1 = new Person(-1, null, null, LocalDate.now().minusYears(maxAge-1) );
         int maxAgeIndex = Collections.binarySearch(ageList,mask1,ageComparator);
+        Person mask2 = new Person(-1, null, null, LocalDate.now().minusYears(minAge) );
+        int minAgeIndex = Collections.binarySearch(ageList,mask2,ageComparator);
+        if(minAgeIndex==maxAgeIndex&&maxAgeIndex<0){
+            minAgeIndex = -minAgeIndex-1;
+            if(ageList.get(minAgeIndex).getAge()!=minAge)
+                return Collections.emptyList();
+        }
+
         maxAgeIndex = maxAgeIndex>=0?maxAgeIndex:-maxAgeIndex-1;
-        while(maxAgeIndex!=ageList.size()-1 && ageList.get(maxAgeIndex+1).getAge()>=maxAge){
+        while(maxAgeIndex!=ageList.size()-1 && ageList.get(maxAgeIndex+1).getAge()<maxAge){
             maxAgeIndex++;
         }
 
-        Person mask2 = new Person(-1, null, null, LocalDate.now().minusYears(minAge) );
-        int minAgeIndex = Collections.binarySearch(ageList,mask2,ageComparator);
+        if(ageList.get(maxAgeIndex).getAge()>=maxAge)maxAgeIndex-=1;
+
         minAgeIndex = minAgeIndex>=0?minAgeIndex:-minAgeIndex-1;
-        while(minAgeIndex!=0 && ageList.get(minAgeIndex-1).getAge()<=minAge){
+        while(minAgeIndex!=0 && ageList.get(minAgeIndex-1).getAge()>=minAge){
             minAgeIndex--;
         }
 
@@ -130,8 +141,10 @@ public class CitizensImpl implements Citizens {
 
         Person mask = new Person(-1, null, lastName, null );
         int minLastNameIndex = Collections.binarySearch(lastNameList,mask,lastNameComparator);
+        minLastNameIndex = minLastNameIndex<0?minLastNameIndex=-minLastNameIndex-1:minLastNameIndex;
         int maxLastNameIndex = minLastNameIndex;
-        if(minLastNameIndex<0){
+
+        if(!lastNameList.get(minLastNameIndex).getLastName().equals(lastName)){
             return Collections.emptyList();
         }
 

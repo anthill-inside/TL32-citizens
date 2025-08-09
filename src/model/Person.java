@@ -70,4 +70,14 @@ public class Person implements Comparable<Person>{
     public int hashCode() {
         return Objects.hashCode(id);
     }
+
+    @Override
+    public String toString() {
+        return "Person{" +
+                "id=" + id +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", age=" + getAge() +
+                '}';
+    }
 }
