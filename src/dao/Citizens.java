@@ -13,4 +13,5 @@ public interface Citizens {
     Iterable<Person> getAllPersonsSortedById();
     Iterable<Person> getAllPersonsSortedByLastName();
 
+    int size();
 }

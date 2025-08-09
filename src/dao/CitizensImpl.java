@@ -173,4 +173,8 @@ public class CitizensImpl implements Citizens {
     public Iterable<Person> getAllPersonsSortedByLastName() {
         return lastNameList;
     }
+    @Override
+    public int size(){
+        return  idList.size();
+    }
 }
